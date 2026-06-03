@@ -28,12 +28,13 @@ body{background:var(--bg);color:var(--w);font-family:var(--fb);line-height:1.7;o
 ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
 
 /* NAV */
-.nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:72px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:80px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .nav.scrolled{background:rgba(30,30,30,.96);backdrop-filter:blur(20px);border-color:var(--div)}
 .logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo-img{width:62px;height:62px;object-fit:contain;flex-shrink:0}
 .logo-txt{line-height:1}
-.logo-name{font-family:var(--fh);font-size:22px;letter-spacing:4px;color:var(--w);display:block}
-.logo-sub{font-size:9px;letter-spacing:3px;color:var(--sm);text-transform:uppercase;display:block;margin-top:2px}
+.logo-name{font-family:var(--fh);font-size:24px;letter-spacing:4px;color:var(--w);display:block}
+.logo-sub{font-size:9px;letter-spacing:3px;color:var(--sm);text-transform:uppercase;display:block;margin-top:3px}
 .nav-links{display:flex;gap:36px;list-style:none}
 .nav-links a{font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--sm);text-decoration:none;position:relative;transition:color .25s}
 .nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s}
@@ -61,7 +62,7 @@ body{background:var(--bg);color:var(--w);font-family:var(--fb);line-height:1.7;o
 .hero-grad{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 65% 50%,rgba(249,60,0,.18) 0%,transparent 65%),radial-gradient(ellipse 40% 50% at 20% 85%,rgba(249,60,0,.09) 0%,transparent 50%),linear-gradient(to bottom,rgba(30,30,30,.55) 0%,rgba(20,20,20,.75) 100%)}
 .hero-video-fade{position:absolute;top:0;bottom:0;left:0;width:55%;z-index:2;background:linear-gradient(to right,#000 0%,#000 45%,transparent 100%);pointer-events:none}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:64px 64px}
-.hero-inner{position:relative;z-index:5;padding:72px 24px 0 48px;width:48%}
+.hero-inner{position:relative;z-index:5;padding:80px 24px 0 48px;width:48%}
 .hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(249,60,0,.1);border:1px solid rgba(249,60,0,.3);border-radius:100px;padding:7px 18px;margin-bottom:28px;animation:fdU .8s ease both}
 .hb-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
 .hero-badge span{font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
@@ -196,6 +197,28 @@ body{background:var(--bg);color:var(--w);font-family:var(--fb);line-height:1.7;o
 .hr-day{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sm);margin-bottom:3px}
 .hr-time{font-family:var(--fh);font-size:20px;letter-spacing:2px}
 
+/* LEAD FORM */
+.lead-sec{padding:96px 0;background:var(--bg)}
+.lead-inn{max-width:760px;margin:0 auto;padding:0 48px;text-align:center}
+.lead-card{background:var(--bg2);border:1px solid var(--div);border-radius:12px;padding:56px 52px;position:relative;overflow:hidden;margin-top:48px}
+.lead-card::before{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(249,60,0,.12) 0%,transparent 70%);pointer-events:none}
+.lead-card::after{content:'';position:absolute;bottom:-60px;left:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(249,60,0,.07) 0%,transparent 70%);pointer-events:none}
+.lead-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:32px 0 20px}
+.lead-inp{background:var(--card);border:1px solid var(--div);border-radius:6px;padding:15px 18px;font-family:var(--fb);font-size:14px;color:var(--w);outline:none;transition:border-color .25s,box-shadow .25s;width:100%}
+.lead-inp::placeholder{color:var(--sm)}
+.lead-inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(249,60,0,.12)}
+.lead-submit{width:100%;padding:16px;font-family:var(--fb);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.lead-submit::before{content:'';position:absolute;inset:0;background:var(--accent-h);transform:translateX(-100%);transition:transform .3s ease}
+.lead-submit:hover::before{transform:translateX(0)}
+.lead-submit:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(249,60,0,.4)}
+.lead-submit span{position:relative;z-index:1}
+.lead-note{font-size:11px;color:var(--sm);margin-top:14px;letter-spacing:.3px}
+.lead-ok{display:none;flex-direction:column;align-items:center;gap:14px;padding:20px 0}
+.lead-ok-ico{width:60px;height:60px;background:rgba(249,60,0,.12);border:1px solid rgba(249,60,0,.3);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.lead-ok-ttl{font-family:var(--fh);font-size:28px;letter-spacing:3px}
+.lead-ok-sub{font-size:13px;color:var(--sm)}
+@media(max-width:600px){.lead-fields{grid-template-columns:1fr}.lead-card{padding:36px 24px}.lead-inn{padding:0 20px}}
+
 /* FOOTER */
 .footer{background:var(--bg);border-top:1px solid var(--div);padding:60px 48px 28px}
 .footer-in{max-width:1240px;margin:0 auto}
@@ -228,19 +251,72 @@ body{background:var(--bg);color:var(--w);font-family:var(--fb);line-height:1.7;o
 /* RESPONSIVE */
 @media(max-width:1100px){.pgrid{grid-template-columns:repeat(3,1fr)}.ft-top{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){
-  .nav-links{display:none}.burger{display:flex}
-  .cat-grid{grid-template-columns:1fr;gap:10px}.cc{height:200px}
+  /* NAV */
+  .nav{padding:0 16px;height:72px}
+  .nav-links{display:none}
+  .burger{display:flex}
+  .logo-img{width:52px;height:52px}
+  .logo-name{font-size:19px;letter-spacing:3px}
+  .logo-sub{display:none}
+
+  /* HERO — video full width on mobile */
+  #hero-video{left:0;width:100%;object-position:70% center}
+  .hero-video-fade{width:80%;background:linear-gradient(to right,#000 0%,#000 35%,rgba(0,0,0,.7) 65%,transparent 100%)}
+  .hero-inner{width:100%;padding:80px 20px 0 20px}
+  .hero-title{font-size:clamp(52px,13vw,80px)}
+  .hero-sub{font-size:clamp(16px,4vw,22px);letter-spacing:3px}
+  .hero-desc{font-size:13px;max-width:100%}
+  .hero-stats{position:relative;bottom:auto;left:auto;right:auto;margin-top:24px;gap:24px;animation:none;opacity:1;transform:none}
+  .hs-num{font-size:26px}
+  .hs-lbl{font-size:9px}
+  .scroll-ind{right:16px;bottom:28px}
+  .btn-p,.btn-s{padding:13px 22px;font-size:11px}
+
+  /* SECTIONS */
+  .sec,.about-sec{padding:52px 20px}
+  .cat-inn,.cont-inn{padding:0 20px}
+  .cat-sec{padding:52px 0}
+  .cont-sec{padding:52px 0}
+  .sec-ttl{font-size:clamp(36px,9vw,56px)}
+
+  /* CATALOG */
+  .cat-grid{grid-template-columns:1fr;gap:10px}
+  .cc{height:190px}
   .pgrid{grid-template-columns:repeat(2,1fr)}
+  .cat-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .ftabs{flex-wrap:wrap}
+
+  /* ABOUT */
   .about-grid,.cont-grid{grid-template-columns:1fr}
-  .about-vis{height:280px}.av-main{right:40px;bottom:40px}.av-accent{width:150px;height:150px}.av-num{font-size:38px}
-  .sec,.about-sec{padding:60px 20px}.cat-inn,.cont-inn{padding:0 20px}.cat-sec{padding:60px 0}.cont-sec{padding:60px 0}
-  .nav{padding:0 20px}.hero-inner{padding:0 20px;padding-top:72px}.hero-stats{left:20px}
-  .footer{padding:44px 20px 24px}.ft-top{grid-template-columns:1fr 1fr}
+  .about-vis{height:260px}
+  .av-main{right:36px;bottom:36px}
+  .av-accent{width:140px;height:140px}
+  .av-num{font-size:34px}
+
+  /* FOOTER */
+  .footer{padding:40px 20px 20px}
+  .ft-top{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
-  .pgrid{grid-template-columns:1fr}.hero-stats{flex-wrap:wrap;gap:16px}
-  .ft-top{grid-template-columns:1fr}.hrs{grid-template-columns:1fr}.soc-btns{flex-direction:column}
-  .hero-btns{flex-direction:column}.btn-p,.btn-s{justify-content:center}
+  /* LOGO */
+  .logo-img{width:47px;height:47px}
+  .logo-name{font-size:17px;letter-spacing:2px}
+
+  /* HERO */
+  .hero-inner{padding:72px 16px 0 16px}
+  .hero-title{font-size:clamp(44px,15vw,68px)}
+  .hero-sub{font-size:14px;letter-spacing:2px}
+  .hero-stats{gap:18px;flex-wrap:wrap}
+  .hero-btns{flex-direction:column}
+  .btn-p,.btn-s{justify-content:center;width:100%}
+
+  /* CATALOG */
+  .pgrid{grid-template-columns:1fr}
+
+  /* FOOTER */
+  .ft-top{grid-template-columns:1fr}
+  .hrs{grid-template-columns:1fr}
+  .soc-btns{flex-direction:column}
 }
 </style>
 </head>
@@ -249,16 +325,7 @@ body{background:var(--bg);color:var(--w);font-family:var(--fb);line-height:1.7;o
 <!-- NAV -->
 <nav class="nav" id="nav">
   <a href="#" class="logo">
-    <svg width="50" height="50" viewBox="0 0 100 100" fill="none">
-      <path d="M50 9C62 7,75 13,83 23C91 33,94 46,91 58C88 70,81 80,71 86C61 92,48 93,37 89C26 85,17 76,12 65C7 53,8 39,14 28C20 17,31 9,43 8Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.5"/>
-      <path d="M19 36Q14 28,21 22Q28 16,35 20Q27 25,24 31Z" fill="white" opacity=".75"/>
-      <path d="M81 64Q86 72,79 78Q72 84,65 80Q73 75,76 69Z" fill="white" opacity=".75"/>
-      <path d="M76 29Q83 24,86 32Q89 40,82 43Q80 36,75 32Z" fill="white" opacity=".5"/>
-      <path d="M24 71Q17 76,14 68Q11 60,18 57Q20 64,25 68Z" fill="white" opacity=".5"/>
-      <circle cx="50" cy="50" r="28" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
-      <text x="50" y="47" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="12" fill="white" letter-spacing="2">ROTANA</text>
-      <text x="50" y="59" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="8" fill="rgba(255,255,255,.7)" letter-spacing="4">SHOP</text>
-    </svg>
+    <img src="rotana_logo.svg" alt="Rotana Shop" class="logo-img">
     <div class="logo-txt">
       <span class="logo-name" data-i="brand">ROTANA SHOP</span>
       <span class="logo-sub" data-i="tagline">Табак · Кальяны · Ташкент</span>
@@ -266,7 +333,6 @@ body{background:var(--bg);color:var(--w);font-family:var(--fb);line-height:1.7;o
   </a>
   <ul class="nav-links">
     <li><a href="#catalog" data-i="n_cat">Каталог</a></li>
-    <li><a href="#categories" data-i="n_cats">Категории</a></li>
     <li><a href="#about" data-i="n_ab">О нас</a></li>
     <li><a href="#contact" data-i="n_con">Контакты</a></li>
   </ul>
@@ -284,7 +350,6 @@ body{background:var(--bg);color:var(--w);font-family:var(--fb);line-height:1.7;o
 <!-- MOBILE MENU -->
 <div class="mob-menu" id="mobmenu">
   <a href="#catalog" data-i="n_cat">Каталог</a>
-  <a href="#categories" data-i="n_cats">Категории</a>
   <a href="#about" data-i="n_ab">О нас</a>
   <a href="#contact" data-i="n_con">Контакты</a>
 </div>
@@ -337,53 +402,6 @@ body{background:var(--bg);color:var(--w);font-family:var(--fb);line-height:1.7;o
     </div>
   </div>
 </div>
-
-<!-- CATEGORIES -->
-<section id="categories">
-  <div class="sec">
-    <div class="sec-lbl rv" data-i="cl_lbl">Наш ассортимент</div>
-    <h2 class="sec-ttl rv" data-i="cl_ttl">КАТЕГОРИИ</h2>
-    <p class="sec-dsc rv" data-i="cl_dsc">Всё для идеального кальяна: от премиального табака до профессионального оборудования.</p>
-    <div class="cat-grid">
-      <div class="cc c1 rv d1">
-        <div class="cc-bg"></div><div class="cc-glow"></div><div class="cc-ov"></div>
-        <div class="cc-ico">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M3 6s3 2 9 2 9-2 9-2M3 18s3-2 9-2 9 2 9 2"/></svg>
-        </div>
-        <div class="cc-body">
-          <div class="cc-cnt" data-i="c1_cnt">200+ вкусов</div>
-          <div class="cc-name" data-i="c1_nm">ТАБАК</div>
-          <div class="cc-txt" data-i="c1_tx">Фруктовые, цветочные, классические и эксклюзивные миксы</div>
-        </div>
-        <a href="#catalog" class="cc-arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <div class="cc c2 rv d2">
-        <div class="cc-bg"></div><div class="cc-glow"></div><div class="cc-ov"></div>
-        <div class="cc-ico">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M8 6h8M9 6c0 3-3 4-3 7 0 3 3 5 6 5s6-2 6-5c0-3-3-4-3-7"/><path d="M9 18v3M15 18v3"/></svg>
-        </div>
-        <div class="cc-body">
-          <div class="cc-cnt" data-i="c2_cnt">30+ моделей</div>
-          <div class="cc-name" data-i="c2_nm">КАЛЬЯНЫ</div>
-          <div class="cc-txt" data-i="c2_tx">Египетские, турецкие и современные кальяны премиум-класса</div>
-        </div>
-        <a href="#catalog" class="cc-arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <div class="cc c3 rv d3">
-        <div class="cc-bg"></div><div class="cc-glow"></div><div class="cc-ov"></div>
-        <div class="cc-ico">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-        </div>
-        <div class="cc-body">
-          <div class="cc-cnt" data-i="c3_cnt">100+ позиций</div>
-          <div class="cc-name" data-i="c3_nm">АКСЕССУАРЫ</div>
-          <div class="cc-txt" data-i="c3_tx">Чаши, уголь, шланги, мундштуки и аксессуары для кальяна</div>
-        </div>
-        <a href="#catalog" class="cc-arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- CATALOG -->
 <section id="catalog" class="cat-sec">
@@ -610,6 +628,30 @@ body{background:var(--bg);color:var(--w);font-family:var(--fb);line-height:1.7;o
   </div>
 </section>
 
+<!-- LEAD FORM -->
+<section class="lead-sec" id="lead">
+  <div class="lead-inn">
+    <div class="sec-lbl rv" style="justify-content:center" data-i="ld_lbl">Оставить заявку</div>
+    <h2 class="sec-ttl rv" data-i="ld_ttl">ПОЛУЧИТЕ<br>КОНСУЛЬТАЦИЮ</h2>
+    <p class="sec-dsc rv" style="max-width:100%;margin-bottom:0" data-i="ld_dsc">Оставьте контакты — мы свяжемся и подберём идеальный вариант под ваши предпочтения</p>
+    <div class="lead-card rv d2">
+      <div id="lead-form-wrap">
+        <div class="lead-fields">
+          <input class="lead-inp" id="lead-name" type="text" data-i="ld_name" placeholder="Ваше имя" autocomplete="name">
+          <input class="lead-inp" id="lead-phone" type="tel" data-i="ld_phone" placeholder="+998 _ _ _ _ _ _ _ _ _" autocomplete="tel">
+        </div>
+        <button class="lead-submit" id="lead-btn" onclick="submitLead()"><span data-i="ld_btn">Отправить заявку →</span></button>
+        <p class="lead-note" data-i="ld_note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных. Мы не передаём данные третьим лицам.</p>
+      </div>
+      <div class="lead-ok" id="lead-ok">
+        <div class="lead-ok-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F93C00" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="lead-ok-ttl" data-i="ld_ok_ttl">ЗАЯВКА ПРИНЯТА</div>
+        <div class="lead-ok-sub" data-i="ld_ok_sub">Мы свяжемся с вами в ближайшее время</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer class="footer">
   <div class="footer-in">
@@ -775,9 +817,9 @@ function cart(btn){
 // I18N
 let lang='ru';
 const T={
-  ru:{tagline:'Табак · Кальяны · Ташкент',n_cat:'Каталог',n_cats:'Категории',n_ab:'О нас',n_con:'Контакты',order:'Заказать',hbadge:'Премиальный магазин · Ташкент 2026',ht1:'ROTANA',ht2:'SHOP',hsub:'ТАБАК · КАЛЬЯНЫ · АКСЕССУАРЫ',hdesc:'Премиальный выбор табака и кальянного оборудования в Ташкенте. Более 200 вкусов от ведущих мировых брендов.',hct1:'Смотреть каталог',hct2:'Написать в Telegram',s1:'Вкусов табака',s2:'Брендов',s3:'Года на рынке',brands_lbl:'Представленные бренды',cl_lbl:'Наш ассортимент',cl_ttl:'КАТЕГОРИИ',cl_dsc:'Всё для идеального кальяна: от премиального табака до профессионального оборудования.',c1_cnt:'200+ вкусов',c1_nm:'ТАБАК',c1_tx:'Фруктовые, цветочные, классические и эксклюзивные миксы',c2_cnt:'30+ моделей',c2_nm:'КАЛЬЯНЫ',c2_tx:'Египетские, турецкие и современные кальяны премиум-класса',c3_cnt:'100+ позиций',c3_nm:'АКСЕССУАРЫ',c3_tx:'Чаши, уголь, шланги, мундштуки и аксессуары для кальяна',p_lbl:'Наши товары',p_ttl:'КАТАЛОГ',f_all:'Все',f_tb:'Табак',f_hk:'Кальяны',f_ac:'Аксессуары',t_hit:'ХИТ',t_new:'НОВИНКА',t_prem:'ПРЕМИУМ',p1n:'Grape Mint',p1m:'Табак · 250г · Виноград + Мята',p2n:'Supernova',p2m:'Табак · 200г · Тропик + Лёд',p3n:'Love 66',p3m:'Табак · 200г · Персик + Клубника',p4n:'Ambrosia',p4m:'Табак · 100г · Тропические фрукты',p5n:'Traditional',p5m:'Кальян · Египет · 70 см',p6n:'SS18',p6m:'Кальян · Германия · 65 см',p7n:'Чаша силиконовая',p7m:'Аксессуары · Силикон · Универсальная',p8n:'Кокосовый уголь',p8m:'Аксессуары · 96 шт · Натуральный',cur:'сум',view_all:'Смотреть весь каталог в Telegram →',ab_lbl:'О нас',ab_ttl:'ROTANA<br>SHOP',ab_yrs:'Лет<br>в Ташкенте',ab_t1:'Мы — премиальный магазин табака и аксессуаров для кальяна в Ташкенте. Наша миссия — создать ритуал, а не просто продажу.',ab_t2:'Каждый вкус, каждый кальян в нашем ассортименте проходит строгий отбор. Мы знаем свой продукт и помогаем найти идеальное сочетание.',f1t:'Премиальное качество',f1d:'Только оригинальная продукция от проверенных мировых производителей',f2t:'Экспертные консультации',f2d:'Поможем подобрать табак, кальян и аксессуары под ваши предпочтения',f3t:'Быстрая доставка',f3d:'Доставка по Ташкенту в день заказа. Самовывоз из магазина',co_lbl:'Связаться с нами',co_ttl:'КОНТАКТЫ',co_al:'Адрес',co_av:'Ташкент, Узбекистан',co_as:'Уточняйте актуальный адрес в Telegram',co_hl:'Режим работы',co_wd:'Пн — Пт',co_we:'Сб — Вс',co_sl:'Социальные сети',co_map:'Ташкент, Узбекистан<br>Уточните адрес магазина<br>в Telegram или Instagram',ft_ab:'Премиальный магазин табака и кальянов в Ташкенте. Широкий ассортимент от ведущих мировых брендов.',ft_c1:'КАТАЛОГ',ft_c2:'БРЕНДЫ',ft_c3:'КОНТАКТЫ',ft_nw:'Новинки',ft_ht:'Хиты продаж',ft_cp:'© 2026 Rotana Shop. Все права защищены. Ташкент, Узбекистан.'},
-  uz:{tagline:"Tamaki · Kalyanlar · Toshkent",n_cat:"Katalog",n_cats:"Kategoriyalar",n_ab:"Biz haqimizda",n_con:"Aloqa",order:"Buyurtma",hbadge:"Premium do'kon · Toshkent 2026",ht1:"ROTANA",ht2:"SHOP",hsub:"TAMAKI · KALYANLAR · AKSESSUARLAR",hdesc:"Toshkentda tamaki va kalyan uskunalarining premium tanlovi. 200 dan ortiq ta'm.",hct1:"Katalogni ko'rish",hct2:"Telegramda yozish",s1:"Tamaki ta'mlari",s2:"Brendlar",s3:"Yil bozorda",brands_lbl:"Taqdim etilgan brendlar",cl_lbl:"Bizning assortiment",cl_ttl:"KATEGORIYALAR",cl_dsc:"Ideal kalyan uchun hamma narsa.",c1_cnt:"200+ ta'm",c1_nm:"TAMAKI",c1_tx:"Mevali, gulali, klassik va eksklyuziv mikslar",c2_cnt:"30+ model",c2_nm:"KALYANLAR",c2_tx:"Misr, turk va zamonaviy premium kalyanlar",c3_cnt:"100+ pozitsiya",c3_nm:"AKSESSUARLAR",c3_tx:"Kosalar, ko'mir, naylar va aksessuarlar",p_lbl:"Bizning mahsulotlar",p_ttl:"KATALOG",f_all:"Barchasi",f_tb:"Tamaki",f_hk:"Kalyanlar",f_ac:"Aksessuarlar",t_hit:"HIT",t_new:"YANGILIK",t_prem:"PREMIUM",p1n:"Grape Mint",p1m:"Tamaki · 250g · Uzum + Yalpiz",p2n:"Supernova",p2m:"Tamaki · 200g · Tropik + Muz",p3n:"Love 66",p3m:"Tamaki · 200g · Shaftoli + Qulupnay",p4n:"Ambrosia",p4m:"Tamaki · 100g · Tropik mevalar",p5n:"Traditional",p5m:"Kalyan · Misr · 70 sm",p6n:"SS18",p6m:"Kalyan · Germaniya · 65 sm",p7n:"Silikon kosa",p7m:"Aksessuarlar · Silikon · Universal",p8n:"Kokos ko'miri",p8m:"Aksessuarlar · 96 dona · Tabiiy",cur:"so'm",view_all:"Telegramda to'liq katalogni ko'rish →",ab_lbl:"Biz haqimizda",ab_ttl:"ROTANA<br>SHOP",ab_yrs:"Yil<br>Toshkentda",ab_t1:"Biz Toshkentdagi tamaki va kalyan aksessuarlarining premium do'konimiz.",ab_t2:"Assortimentimizdagi har bir ta'm qat'iy tanlovdan o'tadi.",f1t:"Premium sifat",f1d:"Faqat original mahsulotlar",f2t:"Ekspert maslahatlari",f2d:"Sizga mos tamaki va kalyanlar tanlashda yordam beramiz",f3t:"Tez yetkazib berish",f3d:"Buyurtma kuni Toshkent bo'ylab yetkazib berish",co_lbl:"Biz bilan bog'laning",co_ttl:"ALOQA",co_al:"Manzil",co_av:"Toshkent, O'zbekiston",co_as:"Aniq manzilni Telegramda aniqlang",co_hl:"Ish tartibi",co_wd:"Du — Ju",co_we:"Sh — Ya",co_sl:"Ijtimoiy tarmoqlar",co_map:"Toshkent, O'zbekiston<br>Do'kon manzilini<br>Telegram yoki Instagramda aniqlang",ft_ab:"Toshkentda tamaki va kalyanlarning premium do'koni.",ft_c1:"KATALOG",ft_c2:"BRENDLAR",ft_c3:"ALOQA",ft_nw:"Yangiliklar",ft_ht:"Ko'p sotilganlar",ft_cp:"© 2026 Rotana Shop. Toshkent, O'zbekiston."},
-  en:{tagline:"Tobacco · Hookahs · Tashkent",n_cat:"Catalog",n_cats:"Categories",n_ab:"About",n_con:"Contact",order:"Order Now",hbadge:"Premium Store · Tashkent 2026",ht1:"ROTANA",ht2:"SHOP",hsub:"TOBACCO · HOOKAHS · ACCESSORIES",hdesc:"Premium selection of tobacco and hookah equipment in Tashkent. Over 200 flavors from leading world brands.",hct1:"Browse Catalog",hct2:"Message on Telegram",s1:"Tobacco Flavors",s2:"Brands",s3:"Years in Market",brands_lbl:"Featured Brands",cl_lbl:"Our Assortment",cl_ttl:"CATEGORIES",cl_dsc:"Everything for the perfect hookah: from premium tobacco to professional equipment.",c1_cnt:"200+ flavors",c1_nm:"TOBACCO",c1_tx:"Fruit, floral, classic and exclusive mixes",c2_cnt:"30+ models",c2_nm:"HOOKAHS",c2_tx:"Egyptian, Turkish and modern premium hookahs",c3_cnt:"100+ items",c3_nm:"ACCESSORIES",c3_tx:"Bowls, coal, hoses, mouthpieces and accessories",p_lbl:"Our Products",p_ttl:"CATALOG",f_all:"All",f_tb:"Tobacco",f_hk:"Hookahs",f_ac:"Accessories",t_hit:"HIT",t_new:"NEW",t_prem:"PREMIUM",p1n:"Grape Mint",p1m:"Tobacco · 250g · Grape + Mint",p2n:"Supernova",p2m:"Tobacco · 200g · Tropical + Ice",p3n:"Love 66",p3m:"Tobacco · 200g · Peach + Strawberry",p4n:"Ambrosia",p4m:"Tobacco · 100g · Tropical Fruits",p5n:"Traditional",p5m:"Hookah · Egypt · 70 cm",p6n:"SS18",p6m:"Hookah · Germany · 65 cm",p7n:"Silicone Bowl",p7m:"Accessories · Silicone · Universal",p8n:"Coconut Coal",p8m:"Accessories · 96 pcs · Natural",cur:"UZS",view_all:"View Full Catalog on Telegram →",ab_lbl:"About Us",ab_ttl:"ROTANA<br>SHOP",ab_yrs:"Years<br>in Tashkent",ab_t1:"We are a premium tobacco and hookah store in Tashkent. Our mission — create a ritual, not just a sale.",ab_t2:"Every flavor and hookah in our range goes through strict selection. We know our product.",f1t:"Premium Quality",f1d:"Only original products from verified world manufacturers",f2t:"Expert Consultations",f2d:"We'll help you choose tobacco, hookah and accessories",f3t:"Fast Delivery",f3d:"Same-day delivery across Tashkent. In-store pickup available",co_lbl:"Get in Touch",co_ttl:"CONTACTS",co_al:"Address",co_av:"Tashkent, Uzbekistan",co_as:"Confirm exact address via Telegram",co_hl:"Working Hours",co_wd:"Mon — Fri",co_we:"Sat — Sun",co_sl:"Social Media",co_map:"Tashkent, Uzbekistan<br>Confirm the exact store address<br>via Telegram or Instagram",ft_ab:"Premium tobacco and hookah store in Tashkent.",ft_c1:"CATALOG",ft_c2:"BRANDS",ft_c3:"CONTACT",ft_nw:"New Arrivals",ft_ht:"Best Sellers",ft_cp:"© 2026 Rotana Shop. All rights reserved. Tashkent, Uzbekistan."}
+  ru:{tagline:'Табак · Кальяны · Ташкент',n_cat:'Каталог',n_cats:'Категории',n_ab:'О нас',n_con:'Контакты',order:'Заказать',hbadge:'Премиальный магазин · Ташкент 2026',ht1:'ROTANA',ht2:'SHOP',hsub:'ТАБАК · КАЛЬЯНЫ · АКСЕССУАРЫ',hdesc:'Премиальный выбор табака и кальянного оборудования в Ташкенте. Более 200 вкусов от ведущих мировых брендов.',hct1:'Смотреть каталог',hct2:'Написать в Telegram',s1:'Вкусов табака',s2:'Брендов',s3:'Года на рынке',brands_lbl:'Представленные бренды',cl_lbl:'Наш ассортимент',cl_ttl:'КАТЕГОРИИ',cl_dsc:'Всё для идеального кальяна: от премиального табака до профессионального оборудования.',c1_cnt:'200+ вкусов',c1_nm:'ТАБАК',c1_tx:'Фруктовые, цветочные, классические и эксклюзивные миксы',c2_cnt:'30+ моделей',c2_nm:'КАЛЬЯНЫ',c2_tx:'Египетские, турецкие и современные кальяны премиум-класса',c3_cnt:'100+ позиций',c3_nm:'АКСЕССУАРЫ',c3_tx:'Чаши, уголь, шланги, мундштуки и аксессуары для кальяна',p_lbl:'Наши товары',p_ttl:'КАТАЛОГ',f_all:'Все',f_tb:'Табак',f_hk:'Кальяны',f_ac:'Аксессуары',t_hit:'ХИТ',t_new:'НОВИНКА',t_prem:'ПРЕМИУМ',p1n:'Grape Mint',p1m:'Табак · 250г · Виноград + Мята',p2n:'Supernova',p2m:'Табак · 200г · Тропик + Лёд',p3n:'Love 66',p3m:'Табак · 200г · Персик + Клубника',p4n:'Ambrosia',p4m:'Табак · 100г · Тропические фрукты',p5n:'Traditional',p5m:'Кальян · Египет · 70 см',p6n:'SS18',p6m:'Кальян · Германия · 65 см',p7n:'Чаша силиконовая',p7m:'Аксессуары · Силикон · Универсальная',p8n:'Кокосовый уголь',p8m:'Аксессуары · 96 шт · Натуральный',cur:'сум',view_all:'Смотреть весь каталог в Telegram →',ab_lbl:'О нас',ab_ttl:'ROTANA<br>SHOP',ab_yrs:'Лет<br>в Ташкенте',ab_t1:'Мы — премиальный магазин табака и аксессуаров для кальяна в Ташкенте. Наша миссия — создать ритуал, а не просто продажу.',ab_t2:'Каждый вкус, каждый кальян в нашем ассортименте проходит строгий отбор. Мы знаем свой продукт и помогаем найти идеальное сочетание.',f1t:'Премиальное качество',f1d:'Только оригинальная продукция от проверенных мировых производителей',f2t:'Экспертные консультации',f2d:'Поможем подобрать табак, кальян и аксессуары под ваши предпочтения',f3t:'Быстрая доставка',f3d:'Доставка по Ташкенту в день заказа. Самовывоз из магазина',co_lbl:'Связаться с нами',co_ttl:'КОНТАКТЫ',co_al:'Адрес',co_av:'Ташкент, Узбекистан',co_as:'Уточняйте актуальный адрес в Telegram',co_hl:'Режим работы',co_wd:'Пн — Пт',co_we:'Сб — Вс',co_sl:'Социальные сети',co_map:'Ташкент, Узбекистан<br>Уточните адрес магазина<br>в Telegram или Instagram',ft_ab:'Премиальный магазин табака и кальянов в Ташкенте. Широкий ассортимент от ведущих мировых брендов.',ft_c1:'КАТАЛОГ',ft_c2:'БРЕНДЫ',ft_c3:'КОНТАКТЫ',ft_nw:'Новинки',ft_ht:'Хиты продаж',ft_cp:'© 2026 Rotana Shop. Все права защищены. Ташкент, Узбекистан.',ld_lbl:'Оставить заявку',ld_ttl:'ПОЛУЧИТЕ<br>КОНСУЛЬТАЦИЮ',ld_dsc:'Оставьте контакты — мы свяжемся и подберём идеальный вариант под ваши предпочтения',ld_name:'Ваше имя',ld_phone:'+998 _ _ _ _ _ _ _ _ _',ld_btn:'Отправить заявку →',ld_note:'Нажимая кнопку, вы соглашаетесь с обработкой персональных данных. Мы не передаём данные третьим лицам.',ld_ok_ttl:'ЗАЯВКА ПРИНЯТА',ld_ok_sub:'Мы свяжемся с вами в ближайшее время'},
+  uz:{tagline:"Tamaki · Kalyanlar · Toshkent",n_cat:"Katalog",n_cats:"Kategoriyalar",n_ab:"Biz haqimizda",n_con:"Aloqa",order:"Buyurtma",hbadge:"Premium do'kon · Toshkent 2026",ht1:"ROTANA",ht2:"SHOP",hsub:"TAMAKI · KALYANLAR · AKSESSUARLAR",hdesc:"Toshkentda tamaki va kalyan uskunalarining premium tanlovi. 200 dan ortiq ta'm.",hct1:"Katalogni ko'rish",hct2:"Telegramda yozish",s1:"Tamaki ta'mlari",s2:"Brendlar",s3:"Yil bozorda",brands_lbl:"Taqdim etilgan brendlar",cl_lbl:"Bizning assortiment",cl_ttl:"KATEGORIYALAR",cl_dsc:"Ideal kalyan uchun hamma narsa.",c1_cnt:"200+ ta'm",c1_nm:"TAMAKI",c1_tx:"Mevali, gulali, klassik va eksklyuziv mikslar",c2_cnt:"30+ model",c2_nm:"KALYANLAR",c2_tx:"Misr, turk va zamonaviy premium kalyanlar",c3_cnt:"100+ pozitsiya",c3_nm:"AKSESSUARLAR",c3_tx:"Kosalar, ko'mir, naylar va aksessuarlar",p_lbl:"Bizning mahsulotlar",p_ttl:"KATALOG",f_all:"Barchasi",f_tb:"Tamaki",f_hk:"Kalyanlar",f_ac:"Aksessuarlar",t_hit:"HIT",t_new:"YANGILIK",t_prem:"PREMIUM",p1n:"Grape Mint",p1m:"Tamaki · 250g · Uzum + Yalpiz",p2n:"Supernova",p2m:"Tamaki · 200g · Tropik + Muz",p3n:"Love 66",p3m:"Tamaki · 200g · Shaftoli + Qulupnay",p4n:"Ambrosia",p4m:"Tamaki · 100g · Tropik mevalar",p5n:"Traditional",p5m:"Kalyan · Misr · 70 sm",p6n:"SS18",p6m:"Kalyan · Germaniya · 65 sm",p7n:"Silikon kosa",p7m:"Aksessuarlar · Silikon · Universal",p8n:"Kokos ko'miri",p8m:"Aksessuarlar · 96 dona · Tabiiy",cur:"so'm",view_all:"Telegramda to'liq katalogni ko'rish →",ab_lbl:"Biz haqimizda",ab_ttl:"ROTANA<br>SHOP",ab_yrs:"Yil<br>Toshkentda",ab_t1:"Biz Toshkentdagi tamaki va kalyan aksessuarlarining premium do'konimiz.",ab_t2:"Assortimentimizdagi har bir ta'm qat'iy tanlovdan o'tadi.",f1t:"Premium sifat",f1d:"Faqat original mahsulotlar",f2t:"Ekspert maslahatlari",f2d:"Sizga mos tamaki va kalyanlar tanlashda yordam beramiz",f3t:"Tez yetkazib berish",f3d:"Buyurtma kuni Toshkent bo'ylab yetkazib berish",co_lbl:"Biz bilan bog'laning",co_ttl:"ALOQA",co_al:"Manzil",co_av:"Toshkent, O'zbekiston",co_as:"Aniq manzilni Telegramda aniqlang",co_hl:"Ish tartibi",co_wd:"Du — Ju",co_we:"Sh — Ya",co_sl:"Ijtimoiy tarmoqlar",co_map:"Toshkent, O'zbekiston<br>Do'kon manzilini<br>Telegram yoki Instagramda aniqlang",ft_ab:"Toshkentda tamaki va kalyanlarning premium do'koni.",ft_c1:"KATALOG",ft_c2:"BRENDLAR",ft_c3:"ALOQA",ft_nw:"Yangiliklar",ft_ht:"Ko'p sotilganlar",ft_cp:"© 2026 Rotana Shop. Toshkent, O'zbekiston.",ld_lbl:"Ariza qoldiring",ld_ttl:"MASLAHAT<br>OLING",ld_dsc:"Kontaktlaringizni qoldiring — biz siz bilan bog'lanamiz",ld_name:"Ismingiz",ld_phone:"+998 _ _ _ _ _ _ _ _ _",ld_btn:"Ariza yuborish →",ld_note:"Tugmani bosib, shaxsiy ma'lumotlarni qayta ishlashga rozilik bildirasiz.",ld_ok_ttl:"ARIZA QABUL QILINDI",ld_ok_sub:"Tez orada siz bilan bog'lanamiz"},
+  en:{tagline:"Tobacco · Hookahs · Tashkent",n_cat:"Catalog",n_cats:"Categories",n_ab:"About",n_con:"Contact",order:"Order Now",hbadge:"Premium Store · Tashkent 2026",ht1:"ROTANA",ht2:"SHOP",hsub:"TOBACCO · HOOKAHS · ACCESSORIES",hdesc:"Premium selection of tobacco and hookah equipment in Tashkent. Over 200 flavors from leading world brands.",hct1:"Browse Catalog",hct2:"Message on Telegram",s1:"Tobacco Flavors",s2:"Brands",s3:"Years in Market",brands_lbl:"Featured Brands",cl_lbl:"Our Assortment",cl_ttl:"CATEGORIES",cl_dsc:"Everything for the perfect hookah: from premium tobacco to professional equipment.",c1_cnt:"200+ flavors",c1_nm:"TOBACCO",c1_tx:"Fruit, floral, classic and exclusive mixes",c2_cnt:"30+ models",c2_nm:"HOOKAHS",c2_tx:"Egyptian, Turkish and modern premium hookahs",c3_cnt:"100+ items",c3_nm:"ACCESSORIES",c3_tx:"Bowls, coal, hoses, mouthpieces and accessories",p_lbl:"Our Products",p_ttl:"CATALOG",f_all:"All",f_tb:"Tobacco",f_hk:"Hookahs",f_ac:"Accessories",t_hit:"HIT",t_new:"NEW",t_prem:"PREMIUM",p1n:"Grape Mint",p1m:"Tobacco · 250g · Grape + Mint",p2n:"Supernova",p2m:"Tobacco · 200g · Tropical + Ice",p3n:"Love 66",p3m:"Tobacco · 200g · Peach + Strawberry",p4n:"Ambrosia",p4m:"Tobacco · 100g · Tropical Fruits",p5n:"Traditional",p5m:"Hookah · Egypt · 70 cm",p6n:"SS18",p6m:"Hookah · Germany · 65 cm",p7n:"Silicone Bowl",p7m:"Accessories · Silicone · Universal",p8n:"Coconut Coal",p8m:"Accessories · 96 pcs · Natural",cur:"UZS",view_all:"View Full Catalog on Telegram →",ab_lbl:"About Us",ab_ttl:"ROTANA<br>SHOP",ab_yrs:"Years<br>in Tashkent",ab_t1:"We are a premium tobacco and hookah store in Tashkent. Our mission — create a ritual, not just a sale.",ab_t2:"Every flavor and hookah in our range goes through strict selection. We know our product.",f1t:"Premium Quality",f1d:"Only original products from verified world manufacturers",f2t:"Expert Consultations",f2d:"We'll help you choose tobacco, hookah and accessories",f3t:"Fast Delivery",f3d:"Same-day delivery across Tashkent. In-store pickup available",co_lbl:"Get in Touch",co_ttl:"CONTACTS",co_al:"Address",co_av:"Tashkent, Uzbekistan",co_as:"Confirm exact address via Telegram",co_hl:"Working Hours",co_wd:"Mon — Fri",co_we:"Sat — Sun",co_sl:"Social Media",co_map:"Tashkent, Uzbekistan<br>Confirm the exact store address<br>via Telegram or Instagram",ft_ab:"Premium tobacco and hookah store in Tashkent.",ft_c1:"CATALOG",ft_c2:"BRANDS",ft_c3:"CONTACT",ft_nw:"New Arrivals",ft_ht:"Best Sellers",ft_cp:"© 2026 Rotana Shop. All rights reserved. Tashkent, Uzbekistan.",ld_lbl:"Leave a Request",ld_ttl:"GET A<br>CONSULTATION",ld_dsc:"Leave your contact — we'll reach out and find the perfect match for your preferences",ld_name:"Your name",ld_phone:"+998 _ _ _ _ _ _ _ _ _",ld_btn:"Submit Request →",ld_note:"By clicking, you agree to the processing of personal data. We do not share data with third parties.",ld_ok_ttl:"REQUEST RECEIVED",ld_ok_sub:"We will contact you shortly"}
 };
 function setLang(l){
   lang=l;
@@ -791,6 +833,31 @@ function setLang(l){
     }
   });
   document.documentElement.lang=l==='uz'?'uz':l==='en'?'en':'ru';
+}
+
+// LEAD FORM
+async function submitLead() {
+  const name = document.getElementById('lead-name').value.trim();
+  const phone = document.getElementById('lead-phone').value.trim();
+  const msgs = {
+    ru: { empty: 'Пожалуйста, заполните все поля', err: 'Ошибка отправки. Попробуйте ещё раз.' },
+    uz: { empty: "Iltimos, barcha maydonlarni to'ldiring", err: "Yuborishda xato. Qayta urinib ko'ring." },
+    en: { empty: 'Please fill in all fields', err: 'Submission error. Please try again.' }
+  };
+  const m = msgs[lang] || msgs.ru;
+  if (!name || !phone) { alert(m.empty); return; }
+  const btn = document.getElementById('lead-btn');
+  btn.disabled = true;
+  btn.querySelector('span').textContent = '...';
+  try {
+    const r = await fetch('/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, phone }) });
+    const d = await r.json();
+    if (d.ok) {
+      document.getElementById('lead-form-wrap').style.display = 'none';
+      const ok = document.getElementById('lead-ok');
+      ok.style.display = 'flex';
+    } else { alert(m.err); btn.disabled = false; setLang(lang); }
+  } catch { alert(m.err); btn.disabled = false; setLang(lang); }
 }
 
 // SMOOTH SCROLL
