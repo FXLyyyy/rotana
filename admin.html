@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Rotana Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ==================== LOGIN ==================== -->
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="rotana_logo.svg" alt="Rotana" class="login-logo-img">
+      <div>
+        <span class="login-brand">ROTANA SHOP</span>
+        <span class="login-admin-lbl">Admin Panel</span>
+      </div>
+    </div>
+    <h2 class="login-title">ДОБРО<br>ПОЖАЛОВАТЬ</h2>
+    <p class="login-desc">Войдите для управления сайтом</p>
+    <div class="form-group" style="margin-bottom:14px">
+      <label class="form-label">Логин</label>
+      <input type="text" id="login-user" class="form-input" placeholder="Введите логин" autocomplete="username">
+    </div>
+    <div class="form-group" style="margin-bottom:6px">
+      <label class="form-label">Пароль</label>
+      <input type="password" id="login-pass" class="form-input" placeholder="Введите пароль" autocomplete="current-password">
+    </div>
+    <div id="login-error" class="login-error">Неверный логин или пароль</div>
+    <button class="btn-login" onclick="doLogin()">ВОЙТИ В ПАНЕЛЬ</button>
+  </div>
+</div>
+
+<!-- ==================== ADMIN PANEL ==================== -->
+<div id="admin-panel" class="admin-panel hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="rotana_logo.svg" alt="Rotana" class="sidebar-logo-img">
+      <div>
+        <span class="sidebar-brand">ROTANA</span>
+        <span class="sidebar-sub">Admin Panel</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group-label">Навигация</div>
+
+      <a class="nav-item active" data-section="dashboard" onclick="showSection('dashboard')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        <span>Дашборд</span>
+      </a>
+
+      <a class="nav-item" data-section="home" onclick="showSection('home')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+          <path d="M9 21V12h6v9"/>
+        </svg>
+        <span>Главная</span>
+      </a>
+
+      <a class="nav-item" data-section="catalog" onclick="showSection('catalog')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span>Каталог</span>
+      </a>
+
+      <a class="nav-item" data-section="about" onclick="showSection('about')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span>О нас</span>
+      </a>
+
+      <a class="nav-item" data-section="contacts" onclick="showSection('contacts')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.69 18 19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>Контакты</span>
+      </a>
+
+      <a class="nav-item" data-section="lead" onclick="showSection('lead')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Консультация</span>
+      </a>
+
+      <div class="nav-group-label" style="margin-top:12px">Сайт</div>
+      <a class="nav-item" href="/" target="_blank">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+        <span>Открыть сайт</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="doLogout()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Выйти</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-wrapper">
+
+    <!-- HEADER -->
+    <header class="admin-header">
+      <div class="header-left">
+        <button class="burger-btn" onclick="toggleSidebar()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" placeholder="Поиск по разделам..." id="search-input" oninput="handleSearch(this.value)">
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="header-icon-btn" title="Заявки" onclick="showSection('dashboard')" style="position:relative">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-badge" id="notif-badge">0</span>
+        </button>
+        <a href="/" target="_blank" class="header-icon-btn" title="Открыть сайт">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </a>
+        <button class="header-icon-btn" title="Настройки" onclick="showSection('lead')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+        <div class="avatar" title="Профиль" onclick="showSection('dashboard')">AD</div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="admin-content">
+
+      <!-- ====== DASHBOARD ====== -->
+      <section id="section-dashboard" class="admin-section active">
+        <div class="section-header">
+          <div>
+            <div class="sec-lbl">Обзор</div>
+            <h1 class="sec-title">ДАШБОРД</h1>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <span style="font-size:11px;color:var(--sm)" id="dash-time"></span>
+            <button class="btn-secondary" onclick="clearLeads()" style="padding:9px 16px;font-size:10px">Очистить заявки</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-num" id="stat-leads">0</div>
+              <div class="stat-lbl">Заявок получено</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-num">8</div>
+              <div class="stat-lbl">Товаров в каталоге</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-num">5</div>
+              <div class="stat-lbl">Разделов сайта</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-num" id="stat-unread">0</div>
+              <div class="stat-lbl">Новых заявок</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <div class="quick-card" onclick="showSection('home')">
+            <div class="quick-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+            </div>
+            <div class="quick-lbl">Главная</div>
+          </div>
+          <div class="quick-card" onclick="showSection('catalog')">
+            <div class="quick-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <div class="quick-lbl">Каталог</div>
+          </div>
+          <div class="quick-card" onclick="showSection('about')">
+            <div class="quick-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div class="quick-lbl">О нас</div>
+          </div>
+          <div class="quick-card" onclick="showSection('contacts')">
+            <div class="quick-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.69 18 19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="quick-lbl">Контакты</div>
+          </div>
+          <div class="quick-card" onclick="showSection('lead')">
+            <div class="quick-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="quick-lbl">Консультация</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>ПОСЛЕДНИЕ ЗАЯВКИ</h3>
+            <span style="font-size:11px;color:var(--sm)" id="leads-count-lbl"></span>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="leads-table" style="width:100%">
+              <thead>
+                <tr>
+                  <th>Имя</th>
+                  <th>Телефон</th>
+                  <th>Дата и время</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody">
+                <tr><td colspan="4"><div class="empty-state">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  Заявок пока нет. Они появятся после отправки с сайта.
+                </div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== HOME / HERO ====== -->
+      <section id="section-home" class="admin-section">
+        <div class="section-header">
+          <div>
+            <div class="sec-lbl">Редактирование</div>
+            <h1 class="sec-title">ГЛАВНАЯ</h1>
+          </div>
+          <button class="btn-save" onclick="saveSection('home')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Сохранить
+          </button>
+        </div>
+        <div class="info-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Изменения применяются к русской версии сайта. После сохранения обновите страницу сайта.
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>HERO — ЗНАЧОК И ЗАГОЛОВОК</h3></div>
+          <div class="card-body">
+            <div class="form-grid" style="gap:16px">
+              <div class="form-group full">
+                <label class="form-label">Текст значка (badge)</label>
+                <input type="text" class="form-input" data-key="hbadge" placeholder="Премиальный магазин · Ташкент 2026">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Заголовок — строка 1</label>
+                <input type="text" class="form-input" data-key="ht1" placeholder="ROTANA">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Заголовок — строка 2 (акцент)</label>
+                <input type="text" class="form-input" data-key="ht2" placeholder="SHOP">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Подзаголовок</label>
+                <input type="text" class="form-input" data-key="hsub" placeholder="ТАБАК · КАЛЬЯНЫ · АКСЕССУАРЫ">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Описание</label>
+                <textarea class="form-textarea" data-key="hdesc" placeholder="Описание магазина..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Кнопка 1 (основная)</label>
+                <input type="text" class="form-input" data-key="hct1" placeholder="Смотреть каталог">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Кнопка 2 (вторичная)</label>
+                <input type="text" class="form-input" data-key="hct2" placeholder="Написать в Telegram">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>СТАТИСТИКА (СЧЁТЧИКИ)</h3></div>
+          <div class="card-body">
+            <div class="form-grid-3" style="gap:16px">
+              <div class="form-group">
+                <label class="form-label">Счётчик 1 — Число</label>
+                <input type="text" class="form-input" data-key="stat1_num" placeholder="200">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Счётчик 1 — Символ</label>
+                <input type="text" class="form-input" data-key="stat1_plus" placeholder="+">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Счётчик 1 — Подпись</label>
+                <input type="text" class="form-input" data-key="s1" placeholder="Вкусов табака">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Счётчик 2 — Число</label>
+                <input type="text" class="form-input" data-key="stat2_num" placeholder="50">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Счётчик 2 — Символ</label>
+                <input type="text" class="form-input" data-key="stat2_plus" placeholder="+">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Счётчик 2 — Подпись</label>
+                <input type="text" class="form-input" data-key="s2" placeholder="Брендов">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Счётчик 3 — Число</label>
+                <input type="text" class="form-input" data-key="stat3_num" placeholder="3">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Счётчик 3 — Символ</label>
+                <input type="text" class="form-input" data-key="stat3_plus" placeholder="+">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Счётчик 3 — Подпись</label>
+                <input type="text" class="form-input" data-key="s3" placeholder="Года на рынке">
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn-save" onclick="saveSection('home')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Сохранить изменения
+              </button>
+              <a href="/" target="_blank" class="btn-secondary">Посмотреть на сайте →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== CATALOG ====== -->
+      <section id="section-catalog" class="admin-section">
+        <div class="section-header">
+          <div>
+            <div class="sec-lbl">Редактирование</div>
+            <h1 class="sec-title">КАТАЛОГ</h1>
+          </div>
+          <button class="btn-save" onclick="saveSection('catalog')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Сохранить
+          </button>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-header"><h3>ЗАГОЛОВОК РАЗДЕЛА</h3></div>
+          <div class="card-body">
+            <div class="form-grid" style="gap:16px">
+              <div class="form-group">
+                <label class="form-label">Лейбл раздела</label>
+                <input type="text" class="form-input" data-key="p_lbl" placeholder="Наши товары">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Заголовок раздела</label>
+                <input type="text" class="form-input" data-key="p_ttl" placeholder="КАТАЛОГ">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>ТОВАРЫ (8 ПОЗИЦИЙ)</h3></div>
+          <div class="card-body">
+            <div class="products-grid" id="products-admin-grid">
+              <!-- Generated by JS -->
+            </div>
+            <div class="btn-group">
+              <button class="btn-save" onclick="saveSection('catalog')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Сохранить каталог
+              </button>
+              <a href="/#catalog" target="_blank" class="btn-secondary">Посмотреть каталог →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== ABOUT ====== -->
+      <section id="section-about" class="admin-section">
+        <div class="section-header">
+          <div>
+            <div class="sec-lbl">Редактирование</div>
+            <h1 class="sec-title">О НАС</h1>
+          </div>
+          <button class="btn-save" onclick="saveSection('about')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Сохранить
+          </button>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-header"><h3>ОСНОВНОЙ ТЕКСТ</h3></div>
+          <div class="card-body">
+            <div class="form-grid" style="gap:16px">
+              <div class="form-group">
+                <label class="form-label">Лейбл раздела</label>
+                <input type="text" class="form-input" data-key="ab_lbl" placeholder="О нас">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Заголовок</label>
+                <input type="text" class="form-input" data-key="ab_ttl" placeholder="ROTANA SHOP">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Лет в Ташкенте — Число</label>
+                <input type="text" class="form-input" data-key="years_num" placeholder="3">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Символ после числа</label>
+                <input type="text" class="form-input" data-key="years_plus" placeholder="+">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Текст 1</label>
+                <textarea class="form-textarea" data-key="ab_t1" placeholder="Основной текст о магазине..."></textarea>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Текст 2</label>
+                <textarea class="form-textarea" data-key="ab_t2" placeholder="Дополнительный текст..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>ПРЕИМУЩЕСТВА (3 ПУНКТА)</h3></div>
+          <div class="card-body">
+            <div style="display:flex;flex-direction:column;gap:18px">
+              <div class="subcard">
+                <div class="subcard-head"><span class="subcard-title">Преимущество 1</span></div>
+                <div class="form-grid" style="gap:14px">
+                  <div class="form-group">
+                    <label class="form-label">Заголовок</label>
+                    <input type="text" class="form-input" data-key="f1t" placeholder="Премиальное качество">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Описание</label>
+                    <input type="text" class="form-input" data-key="f1d" placeholder="Описание преимущества...">
+                  </div>
+                </div>
+              </div>
+              <div class="subcard">
+                <div class="subcard-head"><span class="subcard-title">Преимущество 2</span></div>
+                <div class="form-grid" style="gap:14px">
+                  <div class="form-group">
+                    <label class="form-label">Заголовок</label>
+                    <input type="text" class="form-input" data-key="f2t" placeholder="Экспертные консультации">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Описание</label>
+                    <input type="text" class="form-input" data-key="f2d" placeholder="Описание преимущества...">
+                  </div>
+                </div>
+              </div>
+              <div class="subcard">
+                <div class="subcard-head"><span class="subcard-title">Преимущество 3</span></div>
+                <div class="form-grid" style="gap:14px">
+                  <div class="form-group">
+                    <label class="form-label">Заголовок</label>
+                    <input type="text" class="form-input" data-key="f3t" placeholder="Быстрая доставка">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Описание</label>
+                    <input type="text" class="form-input" data-key="f3d" placeholder="Описание преимущества...">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn-save" onclick="saveSection('about')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Сохранить изменения
+              </button>
+              <a href="/#about" target="_blank" class="btn-secondary">Посмотреть раздел →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== CONTACTS ====== -->
+      <section id="section-contacts" class="admin-section">
+        <div class="section-header">
+          <div>
+            <div class="sec-lbl">Редактирование</div>
+            <h1 class="sec-title">КОНТАКТЫ</h1>
+          </div>
+          <button class="btn-save" onclick="saveSection('contacts')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Сохранить
+          </button>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-header"><h3>АДРЕС И ЧАСЫ РАБОТЫ</h3></div>
+          <div class="card-body">
+            <div class="form-grid" style="gap:16px">
+              <div class="form-group">
+                <label class="form-label">Лейбл раздела</label>
+                <input type="text" class="form-input" data-key="co_lbl" placeholder="Связаться с нами">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Заголовок раздела</label>
+                <input type="text" class="form-input" data-key="co_ttl" placeholder="КОНТАКТЫ">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Адрес</label>
+                <input type="text" class="form-input" data-key="co_av" placeholder="Ташкент, Узбекистан">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Подпись адреса</label>
+                <input type="text" class="form-input" data-key="co_as" placeholder="Уточняйте актуальный адрес в Telegram">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Пн-Пт — часы</label>
+                <input type="text" class="form-input" data-key="hours_wd" placeholder="10:00 — 22:00">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Сб-Вс — часы</label>
+                <input type="text" class="form-input" data-key="hours_we" placeholder="11:00 — 23:00">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Текст на карте</label>
+                <input type="text" class="form-input" data-key="co_map" placeholder="Ташкент, Узбекистан · Уточните адрес в Telegram">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>СОЦИАЛЬНЫЕ СЕТИ</h3></div>
+          <div class="card-body">
+            <div class="form-grid" style="gap:16px">
+              <div class="form-group">
+                <label class="form-label">Instagram — ссылка</label>
+                <input type="text" class="form-input" data-key="ig_link" placeholder="https://instagram.com/rotana.tashkent">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Instagram — подпись</label>
+                <input type="text" class="form-input" data-key="ig_handle" placeholder="@rotana.tashkent">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Telegram — ссылка</label>
+                <input type="text" class="form-input" data-key="tg_link" placeholder="https://t.me/rotanatashkent">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Telegram — подпись</label>
+                <input type="text" class="form-input" data-key="tg_handle" placeholder="@rotanatashkent">
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn-save" onclick="saveSection('contacts')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Сохранить изменения
+              </button>
+              <a href="/#contact" target="_blank" class="btn-secondary">Посмотреть контакты →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== LEAD FORM ====== -->
+      <section id="section-lead" class="admin-section">
+        <div class="section-header">
+          <div>
+            <div class="sec-lbl">Редактирование</div>
+            <h1 class="sec-title">КОНСУЛЬТАЦИЯ</h1>
+          </div>
+          <button class="btn-save" onclick="saveSection('lead')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Сохранить
+          </button>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-header"><h3>БЛОК ФОРМЫ</h3></div>
+          <div class="card-body">
+            <div class="form-grid" style="gap:16px">
+              <div class="form-group">
+                <label class="form-label">Лейбл раздела</label>
+                <input type="text" class="form-input" data-key="ld_lbl" placeholder="Оставить заявку">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Заголовок</label>
+                <input type="text" class="form-input" data-key="ld_ttl" placeholder="ПОЛУЧИТЕ КОНСУЛЬТАЦИЮ">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Описание под заголовком</label>
+                <textarea class="form-textarea" data-key="ld_dsc" placeholder="Описание формы..."></textarea>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Примечание под кнопкой</label>
+                <textarea class="form-textarea" style="min-height:60px" data-key="ld_note" placeholder="Примечание о данных..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>СООБЩЕНИЕ ОБ УСПЕХЕ</h3></div>
+          <div class="card-body">
+            <div class="form-grid" style="gap:16px">
+              <div class="form-group">
+                <label class="form-label">Заголовок</label>
+                <input type="text" class="form-input" data-key="ld_ok_ttl" placeholder="ЗАЯВКА ПРИНЯТА">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Подпись</label>
+                <input type="text" class="form-input" data-key="ld_ok_sub" placeholder="Мы свяжемся с вами в ближайшее время">
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn-save" onclick="saveSection('lead')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Сохранить изменения
+              </button>
+              <a href="/#lead" target="_blank" class="btn-secondary">Посмотреть форму →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- OVERLAY -->
+<div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- TOAST -->
+<div class="admin-toast" id="admin-toast"></div>
+
+<script>
+// ===================== DEFAULTS =====================
+const DEFAULTS = {
+  hbadge:'Премиальный магазин · Ташкент 2026',ht1:'ROTANA',ht2:'SHOP',
+  hsub:'ТАБАК · КАЛЬЯНЫ · АКСЕССУАРЫ',
+  hdesc:'Премиальный выбор табака и кальянного оборудования в Ташкенте. Более 200 вкусов от ведущих мировых брендов.',
+  hct1:'Смотреть каталог',hct2:'Написать в Telegram',
+  stat1_num:'200',stat1_plus:'+',s1:'Вкусов табака',
+  stat2_num:'50', stat2_plus:'+',s2:'Брендов',
+  stat3_num:'3',  stat3_plus:'+',s3:'Года на рынке',
+  p_lbl:'Наши товары',p_ttl:'КАТАЛОГ',
+  p1_brand:'Al Fakher',  p1n:'Grape Mint',     p1m:'Табак · 250г · Виноград + Мята',       p1_price:'45 000', p1_tag:'hit',
+  p2_brand:'Darkside',   p2n:'Supernova',       p2m:'Табак · 200г · Тропик + Лёд',          p2_price:'65 000', p2_tag:'prem',
+  p3_brand:'Adalya',     p3n:'Love 66',         p3m:'Табак · 200г · Персик + Клубника',     p3_price:'55 000', p3_tag:'new',
+  p4_brand:'Fumari',     p4n:'Ambrosia',        p4m:'Табак · 100г · Тропические фрукты',    p4_price:'70 000', p4_tag:'prem',
+  p5_brand:'Khalil Mamoon',p5n:'Traditional',   p5m:'Кальян · Египет · 70 см',              p5_price:'350 000',p5_tag:'prem',
+  p6_brand:'Amy Deluxe', p6n:'SS18',            p6m:'Кальян · Германия · 65 см',            p6_price:'280 000',p6_tag:'hit',
+  p7_brand:'Kaloud',     p7n:'Чаша силиконовая',p7m:'Аксессуары · Силикон · Универсальная',p7_price:'85 000', p7_tag:'hit',
+  p8_brand:'Coco Nara',  p8n:'Кокосовый уголь', p8m:'Аксессуары · 96 шт · Натуральный',   p8_price:'65 000', p8_tag:'new',
+  ab_lbl:'О нас',ab_ttl:'ROTANA SHOP',
+  ab_t1:'Мы — премиальный магазин табака и аксессуаров для кальяна в Ташкенте. Наша миссия — создать ритуал, а не просто продажу.',
+  ab_t2:'Каждый вкус, каждый кальян в нашем ассортименте проходит строгий отбор. Мы знаем свой продукт и помогаем найти идеальное сочетание.',
+  years_num:'3',years_plus:'+',
+  f1t:'Премиальное качество',f1d:'Только оригинальная продукция от проверенных мировых производителей',
+  f2t:'Экспертные консультации',f2d:'Поможем подобрать табак, кальян и аксессуары под ваши предпочтения',
+  f3t:'Быстрая доставка',f3d:'Доставка по Ташкенту в день заказа. Самовывоз из магазина',
+  co_lbl:'Связаться с нами',co_ttl:'КОНТАКТЫ',
+  co_av:'Ташкент, Узбекистан',co_as:'Уточняйте актуальный адрес в Telegram',
+  hours_wd:'10:00 — 22:00',hours_we:'11:00 — 23:00',
+  co_map:'Ташкент, Узбекистан · Уточните адрес в Telegram',
+  ig_link:'https://instagram.com/rotana.tashkent',ig_handle:'@rotana.tashkent',
+  tg_link:'https://t.me/rotanatashkent',tg_handle:'@rotanatashkent',
+  ld_lbl:'Оставить заявку',ld_ttl:'ПОЛУЧИТЕ КОНСУЛЬТАЦИЮ',
+  ld_dsc:'Оставьте контакты — мы свяжемся и подберём идеальный вариант под ваши предпочтения',
+  ld_note:'Нажимая кнопку, вы соглашаетесь с обработкой персональных данных. Мы не передаём данные третьим лицам.',
+  ld_ok_ttl:'ЗАЯВКА ПРИНЯТА',ld_ok_sub:'Мы свяжемся с вами в ближайшее время'
+};
+
+const PRODUCTS_META = [
+  {id:1,cat:'Табак'},{id:2,cat:'Табак'},{id:3,cat:'Табак'},{id:4,cat:'Табак'},
+  {id:5,cat:'Кальян'},{id:6,cat:'Кальян'},{id:7,cat:'Аксессуары'},{id:8,cat:'Аксессуары'}
+];
+
+const TAG_LABELS = { hit:'ХИТ ПРОДАЖ', new:'НОВИНКА', prem:'ПРЕМИУМ' };
+const TAG_CLASSES = { hit:'tag-hit-p', new:'tag-new-p', prem:'tag-prem-p' };
+
+// ===================== AUTH =====================
+function checkSession() {
+  if (localStorage.getItem('rotana_session') === '1') showPanel();
+}
+
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  if (u === 'admin' && p === 'rotana') {
+    localStorage.setItem('rotana_session', '1');
+    document.getElementById('login-error').style.display = 'none';
+    showPanel();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+    document.getElementById('login-pass').value = '';
+    document.getElementById('login-pass').focus();
+  }
+}
+
+function doLogout() {
+  localStorage.removeItem('rotana_session');
+  document.getElementById('admin-panel').classList.add('hidden');
+  document.getElementById('login-screen').style.display = '';
+  document.getElementById('login-error').style.display = 'none';
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+}
+
+function showPanel() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('admin-panel').classList.remove('hidden');
+  buildProductsGrid();
+  loadDashboard();
+  updateNotifBadge();
+  updateDashTime();
+}
+
+// ===================== NAVIGATION =====================
+function showSection(name) {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item[data-section]').forEach(n => n.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  const navEl = document.querySelector(`[data-section="${name}"]`);
+  if (navEl) navEl.classList.add('active');
+  if (name === 'dashboard') loadDashboard();
+  else loadSectionData(name);
+  closeSidebar();
+  window.scrollTo(0, 0);
+}
+
+// ===================== SIDEBAR =====================
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ===================== CONTENT STORAGE =====================
+function getContent() {
+  return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('rotana_content') || '{}') };
+}
+function saveContent(data) {
+  const cur = JSON.parse(localStorage.getItem('rotana_content') || '{}');
+  localStorage.setItem('rotana_content', JSON.stringify({ ...cur, ...data }));
+}
+
+// ===================== DASHBOARD =====================
+function loadDashboard() {
+  const leads = getLeads();
+  const unread = leads.filter(l => !l.read).length;
+  document.getElementById('stat-leads').textContent = leads.length;
+  document.getElementById('stat-unread').textContent = unread;
+  document.getElementById('leads-count-lbl').textContent = leads.length ? `Всего: ${leads.length}` : '';
+
+  const marked = leads.map(l => ({ ...l, read: true }));
+  localStorage.setItem('rotana_leads', JSON.stringify(marked));
+  updateNotifBadge();
+  renderLeadsTable(leads);
+}
+
+function renderLeadsTable(leads) {
+  const tbody = document.getElementById('leads-tbody');
+  if (!leads.length) {
+    tbody.innerHTML = `<tr><td colspan="4"><div class="empty-state">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Заявок пока нет. Они появятся после отправки с сайта.
+    </div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = leads.slice(0, 30).map(l => `
+    <tr>
+      <td class="lead-name-cell">${esc(l.name)}</td>
+      <td class="lead-phone-cell">${esc(l.phone)}</td>
+      <td class="lead-date-cell">${fmtDate(l.date)}</td>
+      <td>${!l.read ? '<span class="new-badge">Новая</span>' : ''}</td>
+    </tr>`).join('');
+}
+
+function clearLeads() {
+  if (!confirm('Удалить все заявки?')) return;
+  localStorage.removeItem('rotana_leads');
+  loadDashboard();
+  showToast('Заявки очищены');
+}
+
+function updateNotifBadge() {
+  const leads = getLeads();
+  const n = leads.filter(l => !l.read).length;
+  const badge = document.getElementById('notif-badge');
+  badge.textContent = n;
+  badge.style.display = n > 0 ? 'flex' : 'none';
+}
+
+function updateDashTime() {
+  const el = document.getElementById('dash-time');
+  if (el) el.textContent = new Date().toLocaleString('ru-RU', { timeZone:'Asia/Tashkent', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+}
+
+// ===================== SECTION FORMS =====================
+function loadSectionData(name) {
+  const c = getContent();
+  document.querySelectorAll(`#section-${name} [data-key]`).forEach(el => {
+    const k = el.dataset.key;
+    if (c[k] !== undefined) el.value = c[k];
+  });
+}
+
+function saveSection(name) {
+  const data = {};
+  document.querySelectorAll(`#section-${name} [data-key]`).forEach(el => {
+    data[el.dataset.key] = el.value;
+  });
+  saveContent(data);
+  showToast('✓ Изменения сохранены. Обновите страницу сайта.');
+}
+
+// ===================== PRODUCTS GRID =====================
+function buildProductsGrid() {
+  const c = getContent();
+  const grid = document.getElementById('products-admin-grid');
+  grid.innerHTML = PRODUCTS_META.map(p => {
+    const i = p.id;
+    const tag = c[`p${i}_tag`] || 'hit';
+    return `
+    <div class="subcard">
+      <div class="subcard-head">
+        <span class="subcard-title">Товар ${i} · ${p.cat}</span>
+        <span class="pc-tag-preview ${TAG_CLASSES[tag]}" id="tag-preview-${i}">${TAG_LABELS[tag]}</span>
+      </div>
+      <div class="form-grid" style="gap:10px">
+        <div class="form-group">
+          <label class="form-label">Бренд</label>
+          <input type="text" class="form-input" data-key="p${i}_brand" value="${esc(c['p'+i+'_brand']||'')}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Название</label>
+          <input type="text" class="form-input" data-key="p${i}n" value="${esc(c['p'+i+'n']||'')}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Описание</label>
+          <input type="text" class="form-input" data-key="p${i}m" value="${esc(c['p'+i+'m']||'')}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Цена (сум)</label>
+          <input type="text" class="form-input" data-key="p${i}_price" value="${esc(c['p'+i+'_price']||'')}">
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Тег</label>
+          <select class="form-select" data-key="p${i}_tag" onchange="updateTagPreview(${i},this.value)">
+            <option value="hit" ${tag==='hit'?'selected':''}>ХИТ ПРОДАЖ</option>
+            <option value="new" ${tag==='new'?'selected':''}>НОВИНКА</option>
+            <option value="prem" ${tag==='prem'?'selected':''}>ПРЕМИУМ</option>
+          </select>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateTagPreview(id, val) {
+  const el = document.getElementById('tag-preview-' + id);
+  if (!el) return;
+  el.textContent = TAG_LABELS[val] || '';
+  el.className = 'pc-tag-preview ' + (TAG_CLASSES[val] || '');
+}
+
+// ===================== SEARCH =====================
+function handleSearch(q) {
+  const sections = [
+    { key: 'dashboard',  labels: ['дашборд','обзор','заявки','аналитика'] },
+    { key: 'home',       labels: ['главная','hero','заголовок','баннер'] },
+    { key: 'catalog',    labels: ['каталог','товары','продукты','цены'] },
+    { key: 'about',      labels: ['о нас','about','история','преимущества'] },
+    { key: 'contacts',   labels: ['контакты','адрес','телефон','часы','соцсети'] },
+    { key: 'lead',       labels: ['консультация','форма','заявка','лид'] },
+  ];
+  if (!q.trim()) return;
+  const lq = q.toLowerCase();
+  const match = sections.find(s => s.labels.some(l => l.includes(lq)));
+  if (match) showSection(match.key);
+}
+
+// ===================== LEADS =====================
+function getLeads() {
+  return JSON.parse(localStorage.getItem('rotana_leads') || '[]');
+}
+
+// ===================== UTILS =====================
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function fmtDate(iso) {
+  try {
+    return new Date(iso).toLocaleString('ru-RU', {
+      timeZone:'Asia/Tashkent', day:'2-digit', month:'2-digit',
+      year:'numeric', hour:'2-digit', minute:'2-digit'
+    });
+  } catch { return iso || '—'; }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('admin-toast');
+  t.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F93C00" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ${msg}`;
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ===================== KEYBOARD =====================
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const ls = document.getElementById('login-screen');
+    if (ls && ls.style.display !== 'none' && !ls.classList.contains('hidden')) doLogin();
+  }
+  if (e.key === 'Escape') closeSidebar();
+});
+
+// ===================== INIT =====================
+checkSession();
+</script>
+</body>
+</html>
