@@ -2,7 +2,7 @@ const http = require('http');
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
-const port = 3777;
+//const port = 3777;
 
 const BOT_TOKEN = '8884294067:AAFEfi-sSzMCD1gTy8gsKuNJ-o5-pxVecyg';
 // Вставьте ваш Telegram chat_id сюда (или получите его через /getchatid)
